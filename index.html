@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare your AWS Amplify usage with Basic plan limits and see which changes make the biggest difference.">
+  <title>Amplify Tune — AWS Amplify usage planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">↗</span>Amplify <span>Tune</span></a>
+      <a class="source-link" href="https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html" target="_blank" rel="noopener noreferrer">AWS plan limits <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <span class="plan-label"><span aria-hidden="true"></span> AWS Amplify Gen 3 · Basic</span>
+        <h1 id="page-title">What should you<br class="desktop-break"> <em>optimize first?</em></h1>
+        <p>Estimate your monthly Amplify usage, then try a few changes and see how much room they give you.</p>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="chart-grid"></div>
+        <div class="art-threshold"></div>
+        <div class="art-bar art-bar-1"></div><div class="art-bar art-bar-2"></div><div class="art-bar art-bar-3"></div><div class="art-bar art-bar-4"></div>
+        <span class="art-spark">✦</span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel inputs-panel" aria-labelledby="inputs-title">
+        <div class="panel-head">
+          <h2 id="inputs-title">Your usage</h2>
+          <p>Use estimates for one billing month.</p>
+        </div>
+        <form id="usage-form">
+          <label class="select-label" for="preset">Starting point</label>
+          <select id="preset">
+            <option value="launch">Busy launch · sample</option>
+            <option value="portfolio">Small portfolio · sample</option>
+            <option value="buildHeavy">Frequent deploys · sample</option>
+            <option value="custom">My own numbers</option>
+          </select>
+          <div id="fields" class="fields"></div>
+          <p id="input-error" class="input-error" role="status" hidden>Enter a valid number in each field to update your estimate.</p>
+        </form>
+        <p class="private-note"><span aria-hidden="true">◈</span> Your numbers stay in this tab.</p>
+      </section>
+
+      <div class="right-stack">
+        <section class="panel overview" aria-labelledby="overview-title">
+          <div class="panel-head overview-heading">
+            <div><h2 id="overview-title">Allowance overview</h2><p>Projected share of each Basic plan limit.</p></div>
+            <span id="overall-status" class="overall-status"></span>
+          </div>
+          <div id="meters"></div>
+          <p class="legend"><span><i class="legend-before"></i> Current estimate</span><span><i class="legend-after"></i> With selected changes</span></p>
+        </section>
+
+        <section class="panel actions-panel" aria-labelledby="actions-title">
+          <div class="panel-head action-heading">
+            <div><h2 id="actions-title">Try an optimization</h2><p>Select changes to compare their impact.</p></div>
+            <button id="download" type="button" class="download">Download plan <span aria-hidden="true">↓</span></button>
+          </div>
+          <p id="priority" class="priority" hidden></p>
+          <div id="actions"></div>
+          <p id="action-announcement" class="sr-only" role="status"></p>
+        </section>
+      </div>
+    </div>
+    <details class="methodology">
+      <summary>How the estimates work</summary>
+      <div>
+        <p>Transfer is page views × delivered megabytes per view ÷ 1,000. CDN requests are page views × requests per view. Build compute is deploys × average vCPU-minutes per deploy ÷ 60, plus the server vCPU-hours you enter.</p>
+        <p>Enter account-wide totals or include all relevant traffic in your estimates. This tool covers transfer, CDN requests, and hosting compute duration. AWS also tracks compute memory and backend allowances. Your console is the source for real usage and billing.</p>
+        <p>The optimization percentages are assumptions for comparison. Measure the change in your deployed app before using the estimate as a capacity target.</p>
+      </div>
+    </details>
+  </main>
+  <footer><span>Amplify Tune</span><span>Independent planning tool · Estimates only</span></footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "deploy": {
+    "build": "node build.mjs",
+    "output_directory": "dist"
+  }
+}
